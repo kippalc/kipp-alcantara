@@ -225,7 +225,9 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :root{--mono:var(--body);--eo:cubic-bezier(.16,1,.3,1);--eio:cubic-bezier(.77,0,.175,1)}
 .hud{align-items:center}
 .hud .id{font-family:var(--body);font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;gap:10px}
-.hr{display:flex;align-items:center;gap:22px;pointer-events:auto}
+.hr{display:flex;align-items:center;gap:22px;pointer-events:auto;margin-left:auto}
+.bar button span{bottom:36px}
+.bar button:first-of-type span{display:none}
 .tc{font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:0;color:var(--mute);font-variant-numeric:tabular-nums}
 #snd{font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;gap:9px;padding:8px 0}
 .tl .chap{display:none}
@@ -313,7 +315,6 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div id="grain"></div>
 
 <header class="hud">
-  <div class="id"><b>Thomas Kipp Alcantara</b></div>
   <div class="hr"><button type="button" id="snd" aria-pressed="false"><i><b></b><b></b><b></b><b></b></i><span id="sndl">Ton aus</span></button><span class="tc" id="tc" aria-hidden="true">01 / 13</span></div>
 </header>
 
