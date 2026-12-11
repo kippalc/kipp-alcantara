@@ -401,7 +401,7 @@ function pad(n){return (n<10?'0':'')+n;}
 var AU={ctx:null,on:false,buf:{},music:null,master:null,mg:null,vg:null,cur:null,last:-1,noise:null};
 var sndBtn=document.getElementById('snd'), sndLbl=document.getElementById('sndl');
 function loadSound(name){
-  return fetch('audio/'+name+'.mp3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
+  return fetch('audio/'+name+'.mp3?v=2').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
    .then(function(b){return new Promise(function(res,rej){AU.ctx.decodeAudioData(b,res,rej);});})
    .then(function(buf){AU.buf[name]=buf; if(name==='music')startMusic();}).catch(function(){});
 }
