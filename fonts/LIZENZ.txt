@@ -6,3 +6,6 @@ Die Schriften in diesem Ordner stehen unter der SIL Open Font License 1.1
 - IBM Plex Mono – Copyright 2017 IBM Corp.
 
 Quelle: Google Fonts (nur die Zeichensätze für lateinische Schrift inkl. Umlaute).
+- Bricolage Grotesque – Copyright 2022 The Bricolage Grotesque Project Authors
+- Instrument Sans – Copyright 2022 The Instrument Sans Project Authors
+- JetBrains Mono – Copyright 2020 The JetBrains Mono Project Authors
