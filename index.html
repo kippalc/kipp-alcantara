@@ -223,6 +223,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card dt{color:var(--c);opacity:.85}
 @media (max-width:760px){.card{width:auto;padding:0}}
 .enter p{position:absolute;top:calc(50% + 22vh);left:50%;transform:translateX(-50%);white-space:nowrap;margin:0}
+/* Handy: Form oben, Text unten, mehr Luft */
+@media (max-width:760px){
+  .scene{padding-bottom:128px}
+  .beat-l,.beat-r,.beat-c{align-content:end;justify-items:start}
+  .beat-l::before,.beat-r::before,.beat-c::before,.tool::before{content:"";position:absolute;left:0;right:0;bottom:0;height:62%;background:linear-gradient(to top,rgba(5,6,10,.92) 0%,rgba(5,6,10,.78) 55%,rgba(5,6,10,0) 100%);z-index:-1}
+  .beat{font-size:clamp(24px,6.6vw,30px);line-height:1.2}
+  .kicker{margin-bottom:14px}
+  .card h2{font-size:clamp(30px,9vw,40px);margin:12px 0 10px}
+  .card .lead{font-size:15.5px;line-height:1.45;margin-bottom:14px}
+  .card dl{padding-top:14px;gap:8px 14px}
+  #s-start .title{top:clamp(92px,14vh,130px)}
+  #s-start .kicker{font-size:10.5px;letter-spacing:.14em;line-height:1.7;max-width:30ch}
+  .enter{top:61%}
+  .play{width:100px;height:100px}
+  .enter p{top:calc(50% + 15vh);font-size:10px;opacity:.65}
+  .tl .chap{margin-bottom:10px}
+  .bar button span,.bar button.num span{display:none}
+  #s-kontakt{padding-top:128px}
+  #s-kontakt h2{font-size:min(7.2vw,4vh)}
+  #s-kontakt .mail{font-size:min(4.9vw,2.8vh);margin-top:2vh}
+  #s-kontakt .lk{margin-top:1.6vh;font-size:11px}
+  #s-kontakt .lk a{padding:8px 16px}
+  #s-kontakt .kicker{margin-bottom:1.4vh;font-size:10.5px}
+  #s-kontakt .legal{position:absolute;left:20px;right:20px;bottom:128px;margin:0;gap:6px 18px;line-height:1.6;font-size:10px;text-shadow:0 1px 10px #05060a}
+  #s-kontakt .legal+.legal{bottom:88px;margin:0;font-size:9px;opacity:.75}
+  .card h2{font-size:clamp(27px,8vw,36px)}
+  .hud .id{flex-shrink:0;white-space:nowrap}
+  .card .lead{font-size:15px}
+  .card dl{font-size:13px}
+}
 </style>
 </head>
 <body>
@@ -623,15 +653,15 @@ function initThree(){
   layout();
 
   var mx=0,my=0,sx=0,sy=0;
-  window.addEventListener('pointermove',function(e){mx=e.clientX/window.innerWidth*2-1;my=e.clientY/window.innerHeight*2-1;},{passive:true});
+  window.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;mx=e.clientX/window.innerWidth*2-1;my=e.clientY/window.innerHeight*2-1;},{passive:true});
 
-  function yk(k){return k===0?-.67:((k===KAB||k===PLAN.length-1)?0:(portrait?1.5:0));}
+  function yk(k){return k===0?(portrait?-1.08:-.67):((k===KAB||k===PLAN.length-1)?0:(portrait?(k>=4?2.6:1.75):0));}
   function frame(k,t,time,dt,u){
     if(k!==curK) setPair(k);
     var last=k>=PLAN.length-1, m=last?0:ss(.68,1,t), kn=Math.min(k+1,PLAN.length-1);
     U.mixv.value=m; U.time.value=reduce?0:time;
     sx+=(mx-sx)*Math.min(1,dt*3); sy+=(my-sy)*Math.min(1,dt*3);
-    var terr=(k===KAB?1-m:0)+(kn===KAB?m:0), sc=lerp(portrait?.52:1,1,terr), Z=-k*D;
+    var terr=(k===KAB?1-m:0)+(kn===KAB?m:0), pk=function(i){return (portrait&&i>=4&&i<KAB)?.4:(portrait?.52:1);}, sc=lerp(lerp(pk(k),pk(kn),m),1,terr), Z=-k*D;
     var hold=ss(0,.12,t)*(1-m), th=clamp(t/.68,0,1);
     pts.scale.setScalar(sc); U.dz.value=last?0:-D/sc;
     pts.position.set(portrait?0:lerp(PLAN[k][2],PLAN[kn][2],m), lerp(yk(k),yk(kn),m), Z);
