@@ -287,7 +287,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
       <a class="mail" href="mailto:thomas@kipp-alcantara.de">thomas@kipp-alcantara.de</a>
       <p class="lk"><a href="https://www.linkedin.com/in/thomas-kipp-alcantara/">LinkedIn <span aria-hidden="true">↗</span></a></p>
       <p class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button type="button" id="again">Zurück zum Anfang</button></p>
-      <p class="legal">Musik: „DOX“ von Lennon Hutton (Epidemic Sound) · Sprecher KI-generiert</p>
+      <p class="legal">Musik: „Head in the Clouds“ von Mizlo (Epidemic Sound) · Sprecher KI-generiert</p>
     </div>
   </section>
 </main>
@@ -401,7 +401,7 @@ function pad(n){return (n<10?'0':'')+n;}
 var AU={ctx:null,on:false,buf:{},music:null,master:null,mg:null,vg:null,cur:null,last:-1,noise:null};
 var sndBtn=document.getElementById('snd'), sndLbl=document.getElementById('sndl');
 function loadSound(name){
-  return fetch('audio/'+name+'.mp3?v=2').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
+  return fetch('audio/'+name+'.mp3?v=3').then(function(r){if(!r.ok)throw 0;return r.arrayBuffer();})
    .then(function(b){return new Promise(function(res,rej){AU.ctx.decodeAudioData(b,res,rej);});})
    .then(function(buf){AU.buf[name]=buf; if(name==='music')startMusic();}).catch(function(){});
 }
