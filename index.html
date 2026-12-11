@@ -19,8 +19,6 @@
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/instrument-sans-latin-400-normal.woff2) format("woff2")}
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:500;font-display:swap;src:url(fonts/instrument-sans-latin-500-normal.woff2) format("woff2")}
 @font-face{font-family:"Instrument Sans";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/instrument-sans-latin-600-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:400;font-display:swap;src:url(fonts/jetbrains-mono-latin-400-normal.woff2) format("woff2")}
-@font-face{font-family:"JetBrains Mono";font-style:normal;font-weight:600;font-display:swap;src:url(fonts/jetbrains-mono-latin-600-normal.woff2) format("woff2")}
 /* Layout: eine fixierte 3D-Bühne, darüber Texte, die der Scroll wie ein Playhead durchfährt. Unten liegt die Seite als Timeline. */
 :root{
   color-scheme:dark;
@@ -223,6 +221,37 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .card dt{color:var(--c);opacity:.85}
 @media (max-width:760px){.card{width:auto;padding:0}}
 .enter p{position:absolute;top:calc(50% + 22vh);left:50%;transform:translateX(-50%);white-space:nowrap;margin:0}
+/* ---- Feinschliff: Schrift ohne Mono-Kostüm, Einblendungen als eine Geste ---- */
+:root{--mono:var(--body);--eo:cubic-bezier(.16,1,.3,1);--eio:cubic-bezier(.77,0,.175,1)}
+.hud{align-items:center}
+.hud .id{font-family:var(--body);font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;gap:10px}
+.hr{display:flex;align-items:center;gap:22px;pointer-events:auto}
+.tc{font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:0;color:var(--mute);font-variant-numeric:tabular-nums}
+#snd{font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:0;text-transform:none;gap:9px;padding:8px 0}
+.tl .chap{display:none}
+.bar button{font-family:var(--body);font-size:13px;font-weight:500;letter-spacing:0;text-transform:none}
+#s-start .title{top:clamp(92px,15vh,150px);transform:none}
+#s-start h1{font-size:clamp(40px,5vw,88px)}
+.role{margin-top:clamp(14px,2.2vh,24px);font-size:clamp(16px,1.35vw,21px);font-weight:500;color:#c9c6be}
+.enter{top:60.2%}
+.play{font-family:var(--body);font-size:15px;font-weight:500;letter-spacing:0;text-transform:none}
+.enter p{font-family:var(--body);font-size:14px;letter-spacing:0;text-transform:none;color:var(--mute);opacity:1}
+.pre{font-size:clamp(16px,1.4vw,20px);color:var(--mute);margin-bottom:18px}
+.card .no{font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:0;font-variant-numeric:tabular-nums}
+.card dt{font-family:var(--body);font-size:13px;letter-spacing:0;text-transform:none;color:var(--c);opacity:.9;padding-top:1px}
+.legal,#s-kontakt .lk{font-family:var(--body);font-size:13px;letter-spacing:0;text-transform:none}
+.scene{opacity:0;visibility:hidden;transition:opacity .22s ease-out,visibility 0s .22s}
+.scene.in{opacity:1;visibility:visible;transition:opacity .45s ease-out}
+.scene.in a,.scene.in button{pointer-events:auto}
+.mw{display:inline-block;overflow:hidden;vertical-align:top;padding:.06em 0 .14em;margin:-.06em 0 -.14em}
+#s-start h1 .mw{display:block}
+.mw>i{display:inline-block;font-style:normal;transform:translateY(112%)}
+.scene.in .mw>i{transform:none;transition:transform .95s var(--eo) var(--d,0ms)}
+.fu{opacity:0;transform:translateY(10px)}
+.scene.in .fu{opacity:1;transform:none;transition:opacity .7s ease-out var(--d,0ms),transform .9s var(--eo) var(--d,0ms)}
+.enter.fu{transform:translate(-50%,-50%)}
+.scene.in .enter.fu{transform:translate(-50%,-50%)}
+@media (prefers-reduced-motion:reduce){.mw>i,.fu{transform:none}.enter.fu{transform:translate(-50%,-50%)}.scene.in .fu,.scene.in .mw>i{transition:opacity .3s}}
 /* Handy: Form oben, Text unten, mehr Luft */
 @media (max-width:760px){
   .scene{padding-bottom:128px}
@@ -234,10 +263,13 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   .card .lead{font-size:15.5px;line-height:1.45;margin-bottom:14px}
   .card dl{padding-top:14px;gap:8px 14px}
   #s-start .title{top:clamp(92px,14vh,130px)}
-  #s-start .kicker{font-size:10.5px;letter-spacing:.14em;line-height:1.7;max-width:30ch}
+  .hud .id{font-size:14px}
+  .hr{gap:14px}
+  #snd,.tc{font-size:13px}
+  .role{font-size:15px;max-width:26ch;line-height:1.4}
   .enter{top:61%}
   .play{width:100px;height:100px}
-  .enter p{top:calc(50% + 15vh);font-size:10px;opacity:.65}
+  .enter p{top:calc(50% + 15vh);font-size:13px}
   .tl .chap{margin-bottom:10px}
   .bar button span,.bar button.num span{display:none}
   #s-kontakt{padding-top:128px}
@@ -245,9 +277,8 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
   #s-kontakt .mail{font-size:min(4.9vw,2.8vh);margin-top:2vh}
   #s-kontakt .lk{margin-top:1.6vh;font-size:11px}
   #s-kontakt .lk a{padding:8px 16px}
-  #s-kontakt .kicker{margin-bottom:1.4vh;font-size:10.5px}
-  #s-kontakt .legal{position:absolute;left:20px;right:20px;bottom:128px;margin:0;gap:6px 18px;line-height:1.6;font-size:10px;text-shadow:0 1px 10px #05060a}
-  #s-kontakt .legal+.legal{bottom:88px;margin:0;font-size:9px;opacity:.75}
+  #s-kontakt .legal{position:absolute;left:20px;right:20px;bottom:128px;margin:0;gap:6px 18px;line-height:1.6;font-size:12px;text-shadow:0 1px 10px #05060a}
+  #s-kontakt .legal+.legal{bottom:84px;margin:0;font-size:11px}
   .card h2{font-size:clamp(27px,8vw,36px)}
   .hud .id{flex-shrink:0;white-space:nowrap}
   .card .lead{font-size:15px}
@@ -262,39 +293,36 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
 <header class="hud">
   <div class="id"><i></i><b>Thomas Kipp Alcantara</b></div>
-  <div class="tc" aria-hidden="true"><span id="tc">01</span><small id="tcs">Start</small></div>
+  <div class="hr"><button type="button" id="snd" aria-pressed="false"><i><b></b><b></b><b></b><b></b></i><span id="sndl">Ton aus</span></button><span class="tc" id="tc" aria-hidden="true">01 / 13</span></div>
 </header>
 
 <noscript><div style="position:relative;z-index:9;max-width:640px;margin:0 auto;padding:120px 24px;font-size:18px"><h1>Thomas Kipp Alcantara</h1><p>Mediengestalter Bild und Ton · Creative AI Developer. Ich automatisiere, was Kreative aufhält, damit mehr Zeit für die Kreation bleibt.</p><p>Diese Seite ist eine animierte 3D-Reise und braucht JavaScript. Kontakt: <a href="mailto:thomas@kipp-alcantara.de">thomas@kipp-alcantara.de</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div></noscript>
 <main id="stage">
   <section class="scene" id="s-start" data-seg="start">
     <div class="title">
-      <p class="kicker">Mediengestalter Bild und Ton <em>·</em> Creative AI Developer</p>
-      <h1><span>Thomas</span><span>Kipp</span><span>Alcantara</span></h1>
+      <h1 aria-label="Thomas Kipp Alcantara"><span>Thomas</span><span>Kipp</span><span>Alcantara</span></h1>
+      <p class="role fu" style="--d:320ms">Mediengestalter Bild und Ton · Creative AI Developer</p>
     </div>
-    <div class="enter">
+    <div class="enter fu" style="--d:520ms">
       <button class="play" id="play" type="button">Eintreten</button>
-      <p>Mit Ton · oder einfach scrollen</p>
+      <p>Mit Ton. Oder einfach scrollen.</p>
     </div>
   </section>
 
   <section class="scene beat-l" data-seg="herkunft">
     <div class="box">
-      <p class="kicker"><em>I</em> · Herkunft</p>
       <p class="beat" data-reveal>Ich komme aus der Video- und Postproduktion.</p>
     </div>
   </section>
 
   <section class="scene beat-r" data-seg="werkzeugbau">
     <div class="box">
-      <p class="kicker"><em>II</em> · Python, JavaScript, Swift</p>
       <p class="beat" data-reveal>Fehlt mir ein Werkzeug, baue ich es selbst. Mit KI-Agenten, in Python, JavaScript und Swift.</p>
     </div>
   </section>
 
   <section class="scene beat-c" data-seg="haltung">
     <div class="box">
-      <p class="kicker"><em>III</em> · Haltung</p>
       <p class="beat" data-reveal>Ich automatisiere, was Kreative aufhält. Damit mehr Zeit für die Kreation bleibt.</p>
     </div>
   </section>
@@ -303,7 +331,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   <section class="scene" id="s-abspann" data-seg="abspann">
     <div>
-      <p class="kicker"><em>V</em> · Filmproduktion für</p>
+      <p class="pre fu">Filmproduktion für</p>
       <ul class="credits" data-reveal-items>
         <li>Tim Bendzko</li><li>Esther Graf</li><li>Cat Ballou</li><li>ZSK</li><li>Universal Music</li><li>Ford</li><li>Netto</li>
       </ul>
@@ -312,18 +340,17 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 
   <section class="scene" id="s-kontakt" data-seg="kontakt">
     <div class="kx">
-      <p class="kicker"><em>●</em> Kontakt</p>
       <h2 data-reveal>Sende ein Signal.</h2>
-      <a class="mail" href="mailto:thomas@kipp-alcantara.de">thomas@kipp-alcantara.de</a>
-      <p class="lk"><a href="https://www.linkedin.com/in/thomas-kipp-alcantara/">LinkedIn <span aria-hidden="true">↗</span></a></p>
-      <p class="legal"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button type="button" id="again">Zurück zum Anfang</button></p>
-      <p class="legal">Musik: „Head in the Clouds“ von Mizlo (Epidemic Sound) · Sprecher KI-generiert</p>
+      <a class="mail fu" style="--d:260ms" href="mailto:thomas@kipp-alcantara.de">thomas@kipp-alcantara.de</a>
+      <p class="lk fu" style="--d:360ms"><a href="https://www.linkedin.com/in/thomas-kipp-alcantara/">LinkedIn <span aria-hidden="true">↗</span></a></p>
+      <p class="legal fu" style="--d:440ms"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button type="button" id="again">Zurück zum Anfang</button></p>
+      <p class="legal fu" style="--d:500ms">Musik: „Head in the Clouds“ von Mizlo (Epidemic Sound) · Sprecher KI-generiert</p>
     </div>
   </section>
 </main>
 
 <nav class="tl" aria-label="Stationen">
-  <div class="chap"><span class="r"><button type="button" id="snd" aria-pressed="false"><i><b></b><b></b><b></b><b></b></i><span id="sndl">Ton aus</span></button><span id="chap">Start</span></span><span id="hint">Scrollen</span></div>
+  <div class="chap"><span class="r"><span id="chap">Start</span></span><span id="hint">Scrollen</span></div>
   <div class="bar" id="bar"><div class="ph" id="ph"></div></div>
 </nav>
 
@@ -385,7 +412,7 @@ TOOLS.forEach(function(t,i){
   s.className='scene tool '+(side>0?'left':'right');
   s.dataset.seg='werkzeug-'+(i+1);
   s.style.setProperty('--c',t.c);
-  s.innerHTML='<article class="card"><p class="no">'+n+' / 0'+NT+'</p><h2>'+t.name+'</h2><p class="lead">'+t.lead+'</p><dl>'+
+  s.innerHTML='<article class="card"><p class="no fu">'+n+' / 0'+NT+'</p><h2 data-reveal>'+t.name+'</h2><p class="lead fu" style="--d:180ms">'+t.lead+'</p><dl class="fu" style="--d:300ms">'+
     row('Problem',t.p,1)+row('Lösung',t.l)+row('Technik',t.t,1)+row('Stand',t.s,0,1)+'</dl></article>';
   toolsEl.appendChild(s);
 });
@@ -401,10 +428,11 @@ var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').mat
 var scenes={};
 document.querySelectorAll('.scene').forEach(function(el){scenes[el.dataset.seg]=el;});
 document.querySelectorAll('[data-reveal]').forEach(function(el){
-  var words=el.textContent.trim().split(/\s+/); el.textContent='';
-  words.forEach(function(w,i){var s=document.createElement('span');s.className='w';s.textContent=w;el.appendChild(s);if(i<words.length-1)el.appendChild(document.createTextNode(' '));});
+  var txt=el.textContent.trim(), words=txt.split(/\s+/); el.textContent=''; el.setAttribute('aria-label',txt);
+  words.forEach(function(w,i){var m=document.createElement('span'),n=document.createElement('i');m.className='mw';m.setAttribute('aria-hidden','true');n.textContent=w;n.style.setProperty('--d',Math.round(48*Math.pow(i,.8))+'ms');m.appendChild(n);el.appendChild(m);if(i<words.length-1)el.appendChild(document.createTextNode(' '));});
 });
-document.querySelectorAll('[data-reveal-items] li').forEach(function(li){li.classList.add('w');});
+document.querySelectorAll('#s-start h1 span').forEach(function(sp,i){var n=document.createElement('i');n.textContent=sp.textContent;n.style.setProperty('--d',[0,90,160][i]+'ms');sp.textContent='';sp.className='mw';sp.setAttribute('aria-hidden','true');sp.appendChild(n);});
+document.querySelectorAll('[data-reveal-items] li').forEach(function(li,i){li.classList.add('fu');li.style.setProperty('--d',Math.round(120+85*Math.pow(i,.82))+'ms');});
 var bar=document.getElementById('bar'), ph=document.getElementById('ph');
 SEG.forEach(function(s,i){
   var b=document.createElement('button'); b.type='button'; b.style.flex=s.len+' 1 0'; b.title=s.chap;
@@ -655,7 +683,7 @@ function initThree(){
   var mx=0,my=0,sx=0,sy=0;
   window.addEventListener('pointermove',function(e){if(e.pointerType==='touch')return;mx=e.clientX/window.innerWidth*2-1;my=e.clientY/window.innerHeight*2-1;},{passive:true});
 
-  function yk(k){return k===0?(portrait?-1.08:-.67):((k===KAB||k===PLAN.length-1)?0:(portrait?(k>=4?2.6:1.75):0));}
+  function yk(k){return k===0?(portrait?-1.08:-1.0):((k===KAB||k===PLAN.length-1)?0:(portrait?(k>=4?2.6:1.75):0));}
   function frame(k,t,time,dt,u){
     if(k!==curK) setPair(k);
     var last=k>=PLAN.length-1, m=last?0:ss(.68,1,t), kn=Math.min(k+1,PLAN.length-1);
@@ -680,7 +708,7 @@ function initThree(){
 three=initThree();
 
 /* ---------- Ablauf ---------- */
-var cur=0, tcsEl=document.getElementById('tcs'), tcEl=document.getElementById('tc'), chapEl=document.getElementById('chap'), hintEl=document.getElementById('hint'), lastK=-1, lastT=performance.now(), lastQ=0, lastU=0, lastW=-1;
+var cur=0, tcsEl=document.getElementById('tcs'), tcEl=document.getElementById('tc'), chapEl=document.getElementById('chap'), hintEl=document.getElementById('hint'), lastK=-1, lastT=performance.now(), lastQ=0, lastU=0, lastW=-1, lastIn=null, lastPh='';
 function target(){return clamp(window.scrollY/scrollMax(),0,1);}
 function fade(t,k){
   if(k===0) return 1-ss(.2,.6,t);
@@ -693,16 +721,11 @@ function tick(now){
   var u=cur*TOTAL, k=SEG.length-1;
   for(var i=0;i<SEG.length;i++){if(u<SEG[i].start+SEG[i].len){k=i;break;}}
   var s=SEG[k], t=clamp((u-s.start)/s.len,0,1);
-  for(i=0;i<SEG.length;i++){
-    var el=scenes[SEG[i].id]; if(!el) continue;
-    if(i===k){var o=fade(t,k); el.classList.add('on'); el.style.opacity=o.toFixed(3); el.style.pointerEvents=o>.5&&k===0?'auto':'';
-      var ws=el.querySelectorAll('.w'); if(ws.length){var r=clamp((t-.08)/.5,0,1)*(ws.length+3); for(var j=0;j<ws.length;j++){ws[j].style.opacity=clamp(r-j,.13,1).toFixed(2);}}
-    }else if(el.classList.contains('on')){el.classList.remove('on'); el.style.opacity=0;}
-  }
-  if(k!==lastK){ if(lastK>=0)SEG[lastK].btn.classList.remove('cur'); s.btn.classList.add('cur'); chapEl.textContent=s.chap; tcEl.innerHTML=pad(k+1)+'<em> / '+pad(SEG.length)+'</em>'; tcsEl.textContent=s.chap; for(var pi=0;pi<SEG.length;pi++)SEG[pi].btn.classList.toggle('past',pi<k); lastK=k; AU.last=-1; }
+  var show=k===0?t<.5:(k===SEG.length-1?t>.18:(t>.07&&t<.64)), inId=show?s.id:'';
+  if(inId!==lastIn){ if(lastIn&&scenes[lastIn])scenes[lastIn].classList.remove('in'); if(inId&&scenes[inId])scenes[inId].classList.add('in'); lastIn=inId; }
+  if(k!==lastK){ if(lastK>=0)SEG[lastK].btn.classList.remove('cur'); s.btn.classList.add('cur'); tcEl.textContent=pad(k+1)+' / '+pad(SEG.length); for(var pi=0;pi<SEG.length;pi++)SEG[pi].btn.classList.toggle('past',pi<k); lastK=k; AU.last=-1; }
   if(s.vo&&AU.last!==k&&t>.1&&t<.7&&u>=lastU&&u-lastU<.03){ if(playVo(s.vo)) AU.last=k; }
-  hintEl.textContent=cur>.995?'Ende des Signals':'Scrollen · '+Math.round(cur*100)+' %';
-  ph.style.left=(cur*100).toFixed(2)+'%'; bar.style.setProperty('--p',(cur*100).toFixed(2)+'%');
+  var phv=(cur*100).toFixed(2)+'%'; if(phv!==lastPh){ph.style.left=phv; bar.style.setProperty('--p',phv); lastPh=phv;}
   var q=1;
   if(three) q=three.frame(k,t,now/1000,dt,u);
   var wq=(k<SEG.length-1&&t>=.72)?k:-1; if(wq>=0&&wq!==lastW&&u>=lastU&&u-lastU<.03) whoosh(); lastW=wq;
