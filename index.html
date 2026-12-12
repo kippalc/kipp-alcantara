@@ -275,6 +275,8 @@ a,button{-webkit-tap-highlight-color:transparent}
 }
 @media (pointer:coarse){.bar{height:44px}}
 @media (prefers-reduced-motion:reduce){#gl{transition:opacity .3s}.play::after{display:none}}
+.beat-l .beat{max-width:27ch;font-size:clamp(23px,2.9vw,46px)}
+#s-kontakt .lk{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 /* Handy: Form oben, Text unten, mehr Luft */
 @media (max-width:760px){
   .scene{padding-bottom:128px}
@@ -299,7 +301,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   #s-kontakt h2{font-size:min(7.2vw,4vh)}
   #s-kontakt .mail{font-size:min(4.9vw,2.8vh);margin-top:2vh}
   #s-kontakt .lk{margin-top:1.6vh;font-size:11px}
-  #s-kontakt .lk a{padding:8px 16px}
+  #s-kontakt .lk a{padding:8px 14px}
   #s-kontakt .legal{position:absolute;left:20px;right:20px;bottom:128px;margin:0;gap:6px 18px;line-height:1.6;font-size:12px;text-shadow:0 1px 10px #05060a}
   #s-kontakt .legal+.legal{bottom:84px;margin:0;font-size:11px}
   .card h2{font-size:clamp(27px,8vw,36px)}
@@ -316,7 +318,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div id="grain"></div>
 
 <header class="hud">
-  <div class="hr"><button type="button" id="snd" aria-pressed="false"><i><b></b><b></b><b></b><b></b></i><span id="sndl">Ton aus</span></button><span class="tc" id="tc" aria-hidden="true">01 / 13</span></div>
+  <div class="hr"><button type="button" id="snd" aria-pressed="false"><i><b></b><b></b><b></b><b></b></i><span id="sndl">Ton aus</span></button><span class="tc" id="tc" aria-hidden="true">01 / 12</span></div>
 </header>
 
 <noscript><div style="position:relative;z-index:9;max-width:640px;margin:0 auto;padding:120px 24px;font-size:18px"><h1>Thomas Kipp Alcantara</h1><p>Mediengestalter Bild und Ton · Creative AI Developer. Ich automatisiere, was Kreative aufhält, damit mehr Zeit für die Kreation bleibt.</p><p>Diese Seite ist eine animierte 3D-Reise und braucht JavaScript. Kontakt: <a href="mailto:thomas@kipp-alcantara.de">thomas@kipp-alcantara.de</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div></noscript>
@@ -333,7 +335,7 @@ a,button{-webkit-tap-highlight-color:transparent}
 
   <section class="scene beat-l" data-seg="herkunft">
     <div class="box">
-      <p class="beat" data-reveal>Ich komme aus der Video- und Postproduktion.</p>
+      <p class="beat" data-reveal>Seit 2012 arbeite ich in der Video- und Postproduktion. Seit dem Start von ChatGPT beschäftige ich mich intensiv mit KI und setze sie heute professionell ein.</p>
     </div>
   </section>
 
@@ -364,7 +366,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="kx">
       <h2 data-reveal>Sende ein Signal.</h2>
       <a class="mail fu" style="--d:260ms" href="mailto:thomas@kipp-alcantara.de">thomas@kipp-alcantara.de</a>
-      <p class="lk fu" style="--d:360ms"><a href="https://www.linkedin.com/in/thomas-kipp-alcantara/">LinkedIn <span aria-hidden="true">↗</span></a></p>
+      <p class="lk fu" style="--d:360ms"><a href="https://www.linkedin.com/in/thomas-kipp-alcantara/">LinkedIn <span aria-hidden="true">↗</span></a> <a href="https://www.instagram.com/kippalcantara/">Instagram <span aria-hidden="true">↗</span></a></p>
       <p class="legal fu" style="--d:440ms"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button type="button" id="again">Zurück zum Anfang</button></p>
       <p class="legal fu" style="--d:500ms">Musik: „Head in the Clouds“ von Mizlo (Epidemic Sound) · Sprecher KI-generiert</p>
     </div>
@@ -386,11 +388,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 
 /* ---------- Inhalte (von kipp-alcantara.de) ---------- */
 var TOOLS=[
- {c:'#5b8cff',name:'KI-Schnitt mit Claude und der Creative Cloud',lead:'Ein KI-Agent baut Rohschnitt und Animation direkt in Premiere Pro und After Effects.',
-  p:'Ein Erklärfilm besteht aus vielen gleichen Handgriffen: Sprechertext anhören, Schnitte setzen, Texte und Grafiken einbauen, Sounds anlegen, alles kontrollieren.',
-  l:'Der Agent liest das Skript, transkribiert den Sprechertext auf das Wort genau, legt den Rohschnitt in Premiere Pro an, baut Einblendungen in After Effects und prüft sein Ergebnis selbst mit Kontrollbildern und Pegelmessung. Feinschliff und Abnahme bleiben bei mir.',
-  t:'Eigene Erweiterung für Premiere Pro und After Effects, Skript-Bibliotheken in ExtendScript, Transkription mit Whisper, Prüfwerkzeuge in Swift und Python.',
-  s:'Im eigenen Einsatz seit Oktober 2026, über 900 protokollierte Arbeitsschritte in den ersten drei Tagen.'},
+ {c:'#5b8cff',name:'KI-Schnitt für die Creative Cloud',lead:'Ein KI-Agent baut Rohschnitt und Animation direkt in Premiere Pro und After Effects.',
+  p:'Videoschnitt besteht aus vielen ähnlichen Handgriffen, die sich in jedem Projekt wiederholen.',
+  l:'Der Agent übernimmt diese Schritte und prüft sein Ergebnis selbst. Feinschliff und Abnahme bleiben bei mir.',
+  s:'Im eigenen Einsatz seit Oktober 2026.'},
  {c:'#f2b84b',name:'TNT Margin Intelligence',lead:'Ein Analyse-Werkzeug fürs Controlling, das über 70 Millionen Datenzeilen abgleicht.',
   p:'Margen über viele Länder, Produkte, Pläne und Monate zu vergleichen und zu erklären, war Handarbeit in großen Tabellen.',
   l:'Eine Web-Anwendung, die die Exporte einliest, Ist gegen Vorjahr, Budget und Forecast stellt und für jede Abweichung zeigt, woher sie kommt. Dazu ein Cockpit fürs Management und ein PDF-Bericht, der dieselben Zahlen nutzt wie die App.',
@@ -406,15 +407,14 @@ var TOOLS=[
   l:'Ein Panel in After Effects mit 96 fertigen Animationen. Ebene auswählen, klicken, fertig. Tempo, Dauer und Startpunkt lassen sich oben im Panel umstellen.',
   t:'ExtendScript. Alle Presets und das Panel entstehen aus einer einzigen Liste, Generator und Tests laufen in Node.js.',
   s:'Version 2, im eigenen Einsatz.'},
- {c:'#3fd0b6',name:'Cuelaro',lead:'Die Sound-Bibliothek, die Sounddesign deutlich schneller macht.',
+ {c:'#3fd0b6',name:'Cuelaro',lead:'Die Sound-Bibliothek mit KI-Suche, die Sounddesign deutlich schneller macht.',
   p:'Der passende Sound liegt irgendwo in tausenden Dateien. Suchen, vorhören und importieren kostet bei jedem Film Zeit.',
-  l:'Eine Mac-App, die nach Bedeutung sucht statt nur nach Dateinamen, die Lautstärke beim Vorhören angleicht und jeden Sound per Drag & Drop direkt in die Premiere-Timeline legt.',
+  l:'Eine Mac-App mit semantischer KI-Suche: Sie findet Sounds nach Bedeutung statt nur nach Dateinamen, gleicht die Lautstärke beim Vorhören an und legt jeden Sound per Drag & Drop in die Premiere-Timeline.',
   t:'Swift und SwiftUI, 208 automatische Tests.',
   s:'Version 1.0.1.'},
- {c:'#a4d65e',name:'FlowKit',lead:'Panel für Premiere Pro und After Effects: Projekt ordnen, mehrere Formate mit einem Klick exportieren, Sequenzen zwischen beiden Programmen übergeben.',vo:'t6'},
  {c:'#ff9d4a',name:'KippScan',lead:'iPhone-App, die Sammelkarten über die Kamera erkennt und bewertet.',s:'<a href="https://kippscan.de">kippscan.de</a>',vo:'t7'}
 ];
-TOOLS[0].vo='t1';TOOLS[1].vo='t2';TOOLS[2].vo='t3';TOOLS[3].vo='t4';TOOLS[4].vo='t5';
+TOOLS[1].vo='t2';TOOLS[2].vo='t3';TOOLS[3].vo='t4';TOOLS[4].vo='t5';
 var NT=TOOLS.length;
 
 /* ---------- Segmente der Timeline ---------- */
@@ -647,8 +647,8 @@ function initThree(){
   });};
   function shape(n){return SH[n]||(SH[n]=DEF[n]());}
   var INK='#cfd8ff';
-  var PLAN=[['iris',INK,1.7],['strip',INK,1.3],['core',INK,-2.1],['play',INK,1.7]];
-  var TS=['bars','cube','dup','tunnel','wave','flow','card'];
+  var PLAN=[['iris',INK,1.7],['strip',INK,2.7],['core',INK,-2.1],['play',INK,1.7]];
+  var TS=['bars','cube','dup','tunnel','wave','card'];
   TOOLS.forEach(function(t,i){PLAN.push([TS[i],t.c,(i%2===0?1:-1)*2.25]);});
   PLAN.push(['terrain','#ffb27a',0]); PLAN.push(['beacon',INK,0]);
 
