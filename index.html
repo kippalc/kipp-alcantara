@@ -226,6 +226,7 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 .hud{align-items:center}
 .hud .id{font-family:var(--body);font-size:15px;font-weight:600;letter-spacing:0;text-transform:none;gap:10px}
 .hr{display:flex;align-items:center;gap:22px;pointer-events:auto;margin-left:auto}
+.ang{font-size:14px;font-weight:600;padding:8px 0;text-decoration-color:var(--accent);text-underline-offset:.3em}
 .bar button span{bottom:36px}
 .bar button:first-of-type span{display:none}
 .tc{font-family:var(--body);font-size:14px;font-weight:500;letter-spacing:0;color:var(--mute);font-variant-numeric:tabular-nums}
@@ -318,10 +319,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div id="grain"></div>
 
 <header class="hud">
-  <div class="hr"><button type="button" id="snd" aria-pressed="false"><i><b></b><b></b><b></b><b></b></i><span id="sndl">Ton aus</span></button><span class="tc" id="tc" aria-hidden="true">01 / 12</span></div>
+  <div class="hr"><a class="ang" href="angebot.html">Für Videoteams</a><button type="button" id="snd" aria-pressed="false"><i><b></b><b></b><b></b><b></b></i><span id="sndl">Ton aus</span></button><span class="tc" id="tc" aria-hidden="true">01 / 12</span></div>
 </header>
 
-<noscript><div style="position:relative;z-index:9;max-width:640px;margin:0 auto;padding:120px 24px;font-size:18px"><h1>Thomas Kipp Alcantara</h1><p>Mediengestalter Bild und Ton · Creative AI Developer. Ich automatisiere, was Kreative aufhält, damit mehr Zeit für die Kreation bleibt.</p><p>Diese Seite ist eine animierte 3D-Reise und braucht JavaScript. Kontakt: <a href="mailto:thomas@kipp-alcantara.de">thomas@kipp-alcantara.de</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div></noscript>
+<noscript><div style="position:relative;z-index:9;max-width:640px;margin:0 auto;padding:120px 24px;font-size:18px"><h1>Thomas Kipp Alcantara</h1><p>Mediengestalter Bild und Ton · Creative AI Developer. Ich automatisiere, was Kreative aufhält, damit mehr Zeit für die Kreation bleibt.</p><p>Diese Seite ist eine animierte 3D-Reise und braucht JavaScript. Kontakt: <a href="mailto:thomas@kipp-alcantara.de">thomas@kipp-alcantara.de</a> · <a href="angebot.html">Workflow-Check und Workshop</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div></noscript>
 <main id="stage">
   <section class="scene" id="s-start" data-seg="start">
     <div class="title">
@@ -366,7 +367,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="kx">
       <h2 data-reveal>Sende ein Signal.</h2>
       <a class="mail fu" style="--d:260ms" href="mailto:thomas@kipp-alcantara.de">thomas@kipp-alcantara.de</a>
-      <p class="lk fu" style="--d:360ms"><a href="https://www.linkedin.com/in/thomas-kipp-alcantara/">LinkedIn <span aria-hidden="true">↗</span></a> <a href="https://www.instagram.com/kippalcantara/">Instagram <span aria-hidden="true">↗</span></a></p>
+      <p class="lk fu" style="--d:360ms"><a href="angebot.html">Workflow-Check und Workshop</a> <a href="https://www.linkedin.com/in/thomas-kipp-alcantara/">LinkedIn <span aria-hidden="true">↗</span></a> <a href="https://www.instagram.com/kippalcantara/">Instagram <span aria-hidden="true">↗</span></a></p>
       <p class="legal fu" style="--d:440ms"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button type="button" id="again">Zurück zum Anfang</button></p>
       <p class="legal fu" style="--d:500ms">Musik: „Head in the Clouds“ von Mizlo (Epidemic Sound) · Sprecher KI-generiert</p>
     </div>
