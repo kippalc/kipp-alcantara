@@ -3,8 +3,15 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Thomas Kipp Alcantara · Mediengestalter Bild und Ton, Creative AI Developer</title>
-<meta name="description" content="Thomas Kipp Alcantara: Mediengestalter Bild und Ton und Creative AI Developer. Eigene Werkzeuge für Schnitt, Animation und Sounddesign, gebaut mit KI-Agenten.">
+<title>Thomas Kipp Alcantara – KI-Workflows &amp; Videoproduktion</title>
+<meta name="description" content="Mediengestalter Bild und Ton und Creative AI Developer: eigene Werkzeuge für Videoschnitt, Motion Design und Sounddesign, KI-Beratung für Videoteams.">
+<link rel="canonical" href="https://kipp-alcantara.de/">
+<meta property="og:locale" content="de_DE">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Thomas Kipp Alcantara – KI-Workflows für Videoteams">
+<meta name="twitter:description" content="Mediengestalter Bild und Ton, eigene Schnittwerkzeuge und Beratung für KI in der Videoproduktion.">
+<meta name="twitter:image" content="https://kipp-alcantara.de/img/thomas.jpg">
+<meta property="og:image:alt" content="Thomas Kipp Alcantara">
 <meta property="og:title" content="Thomas Kipp Alcantara">
 <meta property="og:description" content="Mediengestalter Bild und Ton und Creative AI Developer. Ich automatisiere, was Kreative aufhält, damit mehr Zeit für die Kreation bleibt.">
 <meta property="og:image" content="https://kipp-alcantara.de/img/thomas.jpg">
@@ -311,6 +318,7 @@ a,button{-webkit-tap-highlight-color:transparent}
   .card dl{font-size:13px}
 }
 </style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Person","@id":"https://kipp-alcantara.de/#thomas","name":"Thomas Kipp Alcantara","url":"https://kipp-alcantara.de/","image":"https://kipp-alcantara.de/img/thomas-portraet.jpg","jobTitle":"Mediengestalter Bild und Ton · Creative AI Developer","description":"Seit 2012 in der Video- und Postproduktion; entwickelt Werkzeuge für Schnitt, Animation und Sounddesign und berät Videoteams zu KI-Workflows.","sameAs":["https://www.linkedin.com/in/thomas-kipp-alcantara/","https://www.instagram.com/kippalcantara/"]},{"@type":"ProfilePage","@id":"https://kipp-alcantara.de/#profil","url":"https://kipp-alcantara.de/","name":"Thomas Kipp Alcantara","inLanguage":"de","mainEntity":{"@id":"https://kipp-alcantara.de/#thomas"}},{"@type":"WebSite","@id":"https://kipp-alcantara.de/#website","url":"https://kipp-alcantara.de/","name":"Thomas Kipp Alcantara","inLanguage":"de","publisher":{"@id":"https://kipp-alcantara.de/#thomas"}}]}</script>
 </head>
 <body>
 <canvas id="gl" aria-hidden="true"></canvas>
@@ -319,10 +327,10 @@ a,button{-webkit-tap-highlight-color:transparent}
 <div id="grain"></div>
 
 <header class="hud">
-  <div class="hr"><a class="ang" href="angebot.html">Für Videoteams</a><button type="button" id="snd" aria-pressed="false"><i><b></b><b></b><b></b><b></b></i><span id="sndl">Ton aus</span></button><span class="tc" id="tc" aria-hidden="true">01 / 12</span></div>
+  <div class="hr"><a class="ang" href="angebot.html" aria-label="KI-Beratung, Workflow-Check und Workshop für Videoteams">Für Videoteams</a><button type="button" id="snd" aria-pressed="false"><i><b></b><b></b><b></b><b></b></i><span id="sndl">Ton aus</span></button><span class="tc" id="tc" aria-hidden="true">01 / 12</span></div>
 </header>
 
-<noscript><div style="position:relative;z-index:9;max-width:640px;margin:0 auto;padding:120px 24px;font-size:18px"><h1>Thomas Kipp Alcantara</h1><p>Mediengestalter Bild und Ton · Creative AI Developer. Ich automatisiere, was Kreative aufhält, damit mehr Zeit für die Kreation bleibt.</p><p>Diese Seite ist eine animierte 3D-Reise und braucht JavaScript. Kontakt: <a href="mailto:thomas@kipp-alcantara.de">thomas@kipp-alcantara.de</a> · <a href="angebot.html">Workflow-Check und Workshop</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a></p></div></noscript>
+<noscript><style>#gl,#vig,#veil,#grain,.tl,#track,#snd,.tc,.enter,#again{display:none!important}.hud{position:static;pointer-events:auto}.scene{position:relative;display:block;visibility:visible;opacity:1;pointer-events:auto;padding:28px 24px;min-height:0;transform:none}.scene a{pointer-events:auto}.scene .fu{opacity:1;transform:none}.scene .card{width:auto;max-width:760px;margin:auto}.scene .box,.scene .kx{position:static;transform:none;margin:auto;max-width:760px}.scene .title,#s-start .title{position:static;transform:none}.scene .opt{display:block}.scene h1{font-size:clamp(46px,10vw,106px)}.scene .beat{font-size:clamp(24px,5vw,44px)}#s-abspann .credits{font-size:26px;justify-content:flex-start}.scene .legal{position:static}</style></noscript>
 <main id="stage">
   <section class="scene" id="s-start" data-seg="start">
     <div class="title">
@@ -352,7 +360,14 @@ a,button{-webkit-tap-highlight-color:transparent}
     </div>
   </section>
 
-  <div id="tools"></div>
+  <div id="tools">
+<section class="scene tool left" data-seg="werkzeug-1" style="--c:#5b8cff"><article class="card"><p class="no fu">01 / 06</p><h2 data-reveal>KI-gestützter Videoschnitt</h2><p class="lead fu" style="--d:180ms">Ein KI-Agent baut Rohschnitt und Animation direkt im Schnittprogramm.</p><dl class="fu" style="--d:300ms"><dt class="opt">Problem</dt><dd class="opt">Videoschnitt besteht aus vielen ähnlichen Handgriffen, die sich in jedem Projekt wiederholen.</dd><dt>Lösung</dt><dd class="">Der Agent übernimmt diese Schritte und prüft sein Ergebnis selbst. Feinschliff und Abnahme bleiben bei mir.</dd></dl></article></section>
+<section class="scene tool right" data-seg="werkzeug-2" style="--c:#f2b84b"><article class="card"><p class="no fu">02 / 06</p><h2 data-reveal>TNT Margin Intelligence</h2><p class="lead fu" style="--d:180ms">Ein Analyse-Werkzeug fürs Controlling, das über 70 Millionen Datenzeilen abgleicht.</p><dl class="fu" style="--d:300ms"><dt class="opt">Problem</dt><dd class="opt">Margen über viele Länder, Produkte, Pläne und Monate zu vergleichen und zu erklären, war Handarbeit in großen Tabellen.</dd><dt>Lösung</dt><dd class="">Eine Web-Anwendung, die die Exporte einliest, Ist gegen Vorjahr, Budget und Forecast stellt und für jede Abweichung zeigt, woher sie kommt. Dazu ein Cockpit fürs Management und ein PDF-Bericht, der dieselben Zahlen nutzt wie die App.</dd><dt class="opt">Technik</dt><dd class="opt">Python, Streamlit, DuckDB, Plotly. Über 70 Millionen Datenzeilen, läuft unter Windows.</dd><dt>Stand</dt><dd class=" st">Im Einsatz in der Finance-Abteilung eines internationalen Industrieunternehmens.</dd></dl></article></section>
+<section class="scene tool left" data-seg="werkzeug-3" style="--c:#ff5fa2"><article class="card"><p class="no fu">03 / 06</p><h2 data-reveal>FreezeFramesFinder</h2><p class="lead fu" style="--d:180ms">Findet doppelte Frames in fertigen Videos, bevor die Abnahme sie findet.</p><dl class="fu" style="--d:300ms"><dt class="opt">Problem</dt><dd class="opt">Nach einer Bildraten- oder Tempowandlung wiederholen sich einzelne Bilder. Das Video ruckelt, und man sieht es oft erst in der Abnahme.</dd><dt>Lösung</dt><dd class="">Das Programm prüft den Export, nennt jede Stelle und die wahrscheinliche Ursache und zeigt, wie man sie in Premiere Pro oder After Effects behebt.</dd><dt class="opt">Technik</dt><dd class="opt">Python, FFmpeg, NumPy. Panel für Premiere Pro und After Effects in JavaScript.</dd><dt>Stand</dt><dd class=" st">Aktuelle Mac-Version und Adobe-Panel auf <a href="https://freezeframesfinder.de">freezeframesfinder.de</a>. Windows-Fassung in Vorbereitung.</dd></dl></article></section>
+<section class="scene tool right" data-seg="werkzeug-4" style="--c:#b592ff"><article class="card"><p class="no fu">04 / 06</p><h2 data-reveal>OneClick Motion</h2><p class="lead fu" style="--d:180ms">96 Animationen für After Effects, jede mit einem Klick.</p><dl class="fu" style="--d:300ms"><dt class="opt">Problem</dt><dd class="opt">Ranfahrten, Pop-ins, Ken-Burns-Fahrten und Blenden baut man in jedem Film wieder von Hand, Keyframe für Keyframe.</dd><dt>Lösung</dt><dd class="">Ein Panel in After Effects mit 96 fertigen Animationen. Ebene auswählen, klicken, fertig. Tempo, Dauer und Startpunkt lassen sich oben im Panel umstellen.</dd><dt class="opt">Technik</dt><dd class="opt">ExtendScript. Alle Presets und das Panel entstehen aus einer einzigen Liste, Generator und Tests laufen in Node.js.</dd><dt>Stand</dt><dd class=" st">Version 2, im eigenen Einsatz.</dd></dl></article></section>
+<section class="scene tool left" data-seg="werkzeug-5" style="--c:#3fd0b6"><article class="card"><p class="no fu">05 / 06</p><h2 data-reveal>Cuelaro</h2><p class="lead fu" style="--d:180ms">Die Sound-Bibliothek mit KI-Suche, die Sounddesign deutlich schneller macht.</p><dl class="fu" style="--d:300ms"><dt class="opt">Problem</dt><dd class="opt">Der passende Sound liegt irgendwo in tausenden Dateien. Suchen, vorhören und importieren kostet bei jedem Film Zeit.</dd><dt>Lösung</dt><dd class="">Eine Mac-App mit semantischer KI-Suche: Sie findet Sounds nach Bedeutung statt nur nach Dateinamen, gleicht die Lautstärke beim Vorhören an und legt jeden Sound per Drag & Drop in die Premiere-Timeline.</dd></dl></article></section>
+<section class="scene tool right" data-seg="werkzeug-6" style="--c:#ff9d4a"><article class="card"><p class="no fu">06 / 06</p><h2 data-reveal>KippScan</h2><p class="lead fu" style="--d:180ms">iPhone-App, die Sammelkarten über die Kamera erkennt und bewertet.</p><dl class="fu" style="--d:300ms"><dt>Stand</dt><dd class=" st"><a href="https://kippscan.de">kippscan.de</a></dd></dl></article></section>
+  </div>
 
   <section class="scene" id="s-abspann" data-seg="abspann">
     <div>
@@ -367,7 +382,7 @@ a,button{-webkit-tap-highlight-color:transparent}
     <div class="kx">
       <h2 data-reveal>Sende ein Signal.</h2>
       <a class="mail fu" style="--d:260ms" href="mailto:thomas@kipp-alcantara.de">thomas@kipp-alcantara.de</a>
-      <p class="lk fu" style="--d:360ms"><a href="angebot.html">Workflow-Check und Workshop</a> <a href="https://www.linkedin.com/in/thomas-kipp-alcantara/">LinkedIn <span aria-hidden="true">↗</span></a> <a href="https://www.instagram.com/kippalcantara/">Instagram <span aria-hidden="true">↗</span></a></p>
+      <p class="lk fu" style="--d:360ms"><a href="angebot.html">Workflow-Check und Workshop</a> <a href="ki-videoschnitt-checkliste.html">KI-Checkliste für Videoteams</a> <a href="https://www.linkedin.com/in/thomas-kipp-alcantara/">LinkedIn <span aria-hidden="true">↗</span></a> <a href="https://www.instagram.com/kippalcantara/">Instagram <span aria-hidden="true">↗</span></a></p>
       <p class="legal fu" style="--d:440ms"><a href="impressum.html">Impressum</a><a href="datenschutz.html">Datenschutz</a><button type="button" id="again">Zurück zum Anfang</button></p>
       <p class="legal fu" style="--d:500ms">Musik: „Head in the Clouds“ von Mizlo (Epidemic Sound) · Sprecher KI-generiert</p>
     </div>
@@ -401,7 +416,7 @@ var TOOLS=[
   p:'Nach einer Bildraten- oder Tempowandlung wiederholen sich einzelne Bilder. Das Video ruckelt, und man sieht es oft erst in der Abnahme.',
   l:'Das Programm prüft den Export, nennt jede Stelle und die wahrscheinliche Ursache und zeigt, wie man sie in Premiere Pro oder After Effects behebt.',
   t:'Python, FFmpeg, NumPy. Panel für Premiere Pro und After Effects in JavaScript.',
-  s:'Version 1.5.1 für Mac erhältlich auf <a href="https://freezeframesfinder.de">freezeframesfinder.de</a>. Version 1.7.0 mit Panel und Windows-Fassung ist in Arbeit.'},
+  s:'Aktuelle Mac-Version und Adobe-Panel auf <a href="https://freezeframesfinder.de">freezeframesfinder.de</a>. Windows-Fassung in Vorbereitung.'},
  {c:'#b592ff',name:'OneClick Motion',lead:'96 Animationen für After Effects, jede mit einem Klick.',
   p:'Ranfahrten, Pop-ins, Ken-Burns-Fahrten und Blenden baut man in jedem Film wieder von Hand, Keyframe für Keyframe.',
   l:'Ein Panel in After Effects mit 96 fertigen Animationen. Ebene auswählen, klicken, fertig. Tempo, Dauer und Startpunkt lassen sich oben im Panel umstellen.',
@@ -428,6 +443,8 @@ function row(k,v,opt,st){return v?'<dt'+(opt?' class="opt"':'')+'>'+k+'</dt><dd 
 TOOLS.forEach(function(t,i){
   var n='0'+(i+1), side=i%2===0?1:-1;
   SEG.push({id:'werkzeug-'+(i+1),label:n,chap:'IV · Werkzeuge und Apps · '+n,len:1.6,z0:-34-16*i,z1:-50-16*i,tool:i,c:t.c,side:side,vo:t.vo});
+  var existing=toolsEl.querySelector('[data-seg="werkzeug-'+(i+1)+'"]');
+  if(existing)return;
   var s=document.createElement('section');
   s.className='scene tool '+(side>0?'left':'right');
   s.dataset.seg='werkzeug-'+(i+1);
