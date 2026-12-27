@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1000" preserveAspectRatio="xMidYMid slice"><defs>
+<linearGradient id="h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#26356b"/><stop offset=".45" stop-color="#8a5f9c"/><stop offset=".72" stop-color="#f0a07a"/><stop offset="1" stop-color="#ffd9a0"/></linearGradient>
+<linearGradient id="s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f3b58d"/><stop offset="1" stop-color="#40406e"/></linearGradient>
+<linearGradient id="w" x1="0" x2="1"><stop offset="0" stop-color="#3b2a45"/><stop offset="1" stop-color="#6a4250"/></linearGradient></defs>
+<path fill="url(#h)" d="M0 0h1600v680H0z"/><circle cx="1090" cy="520" r="62" fill="#fff0c9"/>
+<path fill="#a58bb0" d="M0 560C120 470 220 500 330 430s190-20 300 60 210-10 330-70 250 60 360 20 200 30 280 0v260H0z"/>
+<path fill="#6d6592" d="M0 610c160-90 260-30 400-110 120-60 220 70 360 90s230-60 360-30 300-30 480 40v110H0z"/>
+<path fill="#4a4a78" d="M0 650c200-50 380 10 560-20s320 30 500 5 360-10 540 5v60H0z"/>
+<path fill="url(#s)" d="M0 680h1600v320H0z"/>
+<g fill="#ffe6b8" opacity=".75"><rect x="1010" y="700" width="170" height="7" rx="3"/><rect x="1040" y="728" width="120" height="6" rx="3"/><rect x="980" y="758" width="210" height="7" rx="3"/><rect x="1060" y="796" width="90" height="6" rx="3"/><rect x="1000" y="838" width="150" height="7" rx="3"/></g>
+<path fill="#252748" d="M0 700c150-30 300-10 420 30s180 70 330 80c-170 40-420 40-750 30z"/>
+<g><path fill="#1c1c38" d="M170 640l125-86 135 86z"/><path fill="url(#w)" d="M195 640h210v112H195z"/><path fill="#ffcf7a" d="M225 668h42v38h-42zM300 668h42v38h-42z"/><path fill="#17172e" d="M356 676h32v76h-32z"/><path fill="#2b2440" d="M352 566h24v44h-24z"/></g>
+<g fill="#16182f"><path d="M70 740l44-210 44 210z"/><path d="M20 760l38-170 40 170z"/><path d="M470 770l34-160 36 160z"/><path d="M528 786l26-118 28 118z"/></g>
+<path fill="#12132a" d="M690 812h260l-34 34H730z"/><path fill="#12132a" d="M812 690h7v124h-7z"/><path fill="#f7e2c4" d="M824 700l92 100h-92z"/><path fill="#d9a98c" d="M808 716v84h-62z"/>
+<path fill="#10112a" d="M0 1000V900c260-50 520 0 800 30s560-40 800-10v80z"/></svg>
