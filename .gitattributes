@@ -1,0 +1,13 @@
+# Fertiger Bau: Zeilenenden nie umschreiben, sonst passen die Pruefsummen der Inhaltsrichtlinie nicht
+/index.html -text
+/lesen*.html -text
+/engine.js -text
+/start.js -text
+/ton.js -text
+/funktionen.* -text
+/inhalt.css -text
+/zimmer.css -text
+/nah/** -text
+/system/** -text
+/ton/** -text
+/welt/** -text
